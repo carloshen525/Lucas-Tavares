@@ -381,7 +381,7 @@ button {
 
 /* VSL Wrapper */
 .vsl-wrapper {
-  max-width: 840px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
@@ -419,7 +419,7 @@ button {
 .video-responsive-box {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%;
+  padding-bottom: 75%; /* Proporção nativa 4:3 do vídeo de Lucas (960x720) para máxima altura e visualização */
   background: #000;
   border-radius: 12px;
   overflow: hidden;
@@ -1602,11 +1602,50 @@ button {
   }
 
   .hero-section {
-    padding: 28px 0 48px 0;
+    padding: 24px 0 44px 0;
+  }
+
+  .hero-section .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .vsl-wrapper {
+    width: 100%;
+    max-width: 100%;
   }
 
   .vsl-container {
-    padding: 10px;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .video-responsive-box {
+    padding-bottom: 75%; /* Altura nativa 4:3 para máxima visualização e presença no celular */
+    border-radius: 10px;
+  }
+
+  .vsl-play-btn {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 8px;
+  }
+
+  .caption-title {
+    font-size: 0.95rem;
+  }
+
+  .caption-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 16px 12px;
+  }
+
+  .modal-video-container {
+    max-height: 75vh;
   }
 
   .videos-showcase-grid {
