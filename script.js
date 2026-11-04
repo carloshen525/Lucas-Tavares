@@ -182,7 +182,69 @@ function initSmoothScroll() {
   });
 }
 
-/* 7. Student Video Modal Manager */
+/* 7. Inline Student Video Player (Direct playback without modal) */
+function playStudentInline(box) {
+  if (!box) return;
+  const video = box.querySelector('video');
+  const overlay = box.querySelector('.play-overlay');
+
+  if (!video) return;
+
+  // Se já estiver tocando, pausa
+  if (!video.paused) {
+    video.pause();
+    return;
+  }
+
+  // Pausa qualquer outro vídeo de aluno que esteja tocando
+  document.querySelectorAll('.case-video-box video').forEach(v => {
+    if (v !== video && !v.paused) {
+      v.pause();
+      const parentBox = v.closest('.case-video-box');
+      if (parentBox) {
+        parentBox.classList.remove('is-playing');
+        v.controls = false;
+      }
+    }
+  });
+
+  // Pausa a VSL se estiver ativa para não misturar áudios
+  const vsl = document.getElementById('vslVideo');
+  if (vsl && !vsl.paused) {
+    vsl.pause();
+  }
+
+  // Prepara o vídeo para tocar com áudio
+  video.muted = false;
+  video.controls = true;
+  box.classList.add('is-playing');
+
+  video.play().catch(err => {
+    console.log('Reprodução com som requer clique direto do usuário:', err);
+    video.muted = true;
+    video.play();
+  });
+
+  // Eventos do vídeo
+  video.onpause = () => {
+    if (video.paused && !video.seeking) {
+      box.classList.remove('is-playing');
+      video.controls = false;
+    }
+  };
+
+  video.onplay = () => {
+    box.classList.add('is-playing');
+    video.controls = true;
+  };
+
+  video.onended = () => {
+    box.classList.remove('is-playing');
+    video.controls = false;
+  };
+}
+
+/* Fallback/Legacy Student Video Modal Manager */
 const studentData = {
   mariana: {
     title: "Aluna Mariana — Dó 5 em 1 Aula",

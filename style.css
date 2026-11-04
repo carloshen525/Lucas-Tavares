@@ -630,6 +630,17 @@ button {
   background: rgba(0, 0, 0, 0.55);
 }
 
+.case-video-box.is-playing .play-overlay {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.case-video-box.is-playing .case-thumb {
+  transform: none !important;
+  filter: none !important;
+}
+
 .play-circle {
   width: 44px;
   height: 44px;
