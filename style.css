@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMINHO DOS AGUDOS — LANDING PAGE HIGH-CONVERSION (R$ 67 IMPULSE BUY)
+   CAMINHO DOS AGUDOS — LANDING PAGE HIGH-CONVERSION (R$ 69 IMPULSE BUY)
    Design System: Premium Dark (#0c0c0e / #111), Wine Red CTA (#931627), Gold (#E0B44A)
    Optimized for: Rapid 2-minute scan, zero reading friction, massive video proof
    ========================================================================== */
@@ -163,36 +163,7 @@ button {
   color: var(--gold-accent);
 }
 
-/* --- 3. TOP BAR & HEADER --- */
-.top-bar {
-  background: linear-gradient(90deg, #1b0a0e 0%, #2b0b14 50%, #1b0a0e 100%);
-  border-bottom: 1px solid rgba(224, 47, 74, 0.25);
-  padding: 8px 0;
-  font-size: 0.82rem;
-  color: #f1cfd6;
-}
-
-.top-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-}
-
-.top-bar-inner strong {
-  color: #fff;
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #10b981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #10b981;
-  animation: pulseLight 1.8s infinite;
-}
-
+/* --- 3. HEADER --- */
 @keyframes pulseLight {
   0% { transform: scale(0.9); opacity: 0.7; }
   50% { transform: scale(1.3); opacity: 1; }
@@ -319,30 +290,10 @@ button {
   margin: 0 auto 32px auto;
 }
 
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(224, 180, 74, 0.08);
-  border: 1px solid var(--border-gold);
-  padding: 5px 14px;
-  border-radius: 99px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--gold-accent);
-  letter-spacing: 1px;
-  margin-bottom: 18px;
-}
-
-.badge-pill svg {
-  width: 14px;
-  height: 14px;
-}
-
 .hero-headline {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: #fff;
   margin-bottom: 18px;
@@ -358,34 +309,6 @@ button {
 
 .hero-subheadline strong {
   color: #fff;
-}
-
-.hero-badges-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 16px;
-  margin-bottom: 20px;
-}
-
-.badge-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border-subtle);
-  padding: 5px 12px;
-  border-radius: 99px;
-}
-
-.badge-item svg {
-  width: 14px;
-  height: 14px;
-  color: #10b981;
 }
 
 /* VSL Wrapper */
@@ -425,6 +348,72 @@ button {
   animation: pulseLight 1.5s infinite;
 }
 
+.vsl-audio-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  border: 0;
+  background: linear-gradient(180deg, rgba(12, 12, 14, 0.35) 0%, rgba(12, 12, 14, 0.85) 100%);
+  color: #fff;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vsl-audio-overlay[hidden] {
+  display: none;
+}
+
+.vsl-audio-overlay:hover {
+  background: linear-gradient(180deg, rgba(12, 12, 14, 0.45) 0%, rgba(12, 12, 14, 0.92) 100%);
+}
+
+.vsl-audio-play-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--wine-cta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(147, 22, 39, 0.8);
+  transition: transform 0.25s ease, background 0.25s ease;
+  flex-shrink: 0;
+}
+
+.vsl-audio-overlay:hover .vsl-audio-play-btn {
+  transform: scale(1.08);
+  background: var(--wine-cta-hover);
+}
+
+.vsl-audio-play-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+.vsl-audio-copy {
+  max-width: 420px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #e8e8f0;
+}
+
+.vsl-audio-copy strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #fff;
+  font-size: 1rem;
+}
+
 .video-responsive-box {
   position: relative;
   width: 100%;
@@ -444,6 +433,12 @@ button {
   height: 100%;
   border: 0;
   object-fit: cover;
+}
+
+.video-responsive-box video:fullscreen,
+.video-responsive-box video:-webkit-full-screen {
+  object-fit: contain;
+  background: #000;
 }
 
 .vsl-thumb-overlay {
@@ -502,6 +497,55 @@ button {
   color: #d0d0d8;
 }
 
+.vsl-error-state {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(12, 12, 14, 0.94) 0%, rgba(12, 12, 14, 0.99) 100%);
+}
+
+.vsl-error-state[hidden] {
+  display: none;
+}
+
+.vsl-error-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--wine-cta);
+  color: var(--wine-cta);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vsl-retry-btn {
+  margin-top: 14px;
+  padding: 10px 22px;
+  border: 1px solid var(--wine-cta);
+  border-radius: 999px;
+  background: var(--wine-cta);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.vsl-retry-btn:hover {
+  background: var(--wine-cta-hover);
+}
+
 .hero-cta-area {
   margin-top: 20px;
   text-align: center;
@@ -529,6 +573,15 @@ button {
   height: 14px;
   color: #10b981;
 }
+
+/* VSL engagement gate: CTA e restante do site só após assistir 3:35 */
+body.vsl-locked .header-cta-btn,
+body.vsl-locked .hero-cta-area,
+body.vsl-locked main > section:not(#hero),
+body.vsl-locked footer {
+  display: none !important;
+}
+
 
 /* --- 6. SEÇÃO 2: RESULTADOS REAIS (LOGO ABAIXO DA VSL — VÍDEOS PROTAGONISTAS) --- */
 .section-videos-alunos {
@@ -1096,7 +1149,7 @@ button {
   line-height: 1.35;
 }
 
-/* --- 14. SEÇÃO 10: OFERTA IRRESISTÍVEL (R$ 67 / PIZZA) --- */
+/* --- 14. SEÇÃO 10: OFERTA IRRESISTÍVEL (R$ 69 / PIZZA) --- */
 .section-oferta {
   background: radial-gradient(circle at 50% 50%, rgba(147, 22, 39, 0.2) 0%, rgba(12, 12, 14, 0) 75%), #0c0c0e;
   padding: 80px 0;
@@ -1650,6 +1703,20 @@ button {
     box-sizing: border-box;
   }
 
+  .hero-header-text {
+    margin-bottom: 22px;
+  }
+
+  .hero-headline {
+    font-size: 1.85rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-subheadline {
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+
   .vsl-wrapper {
     width: 100%;
     max-width: 100%;
@@ -1660,6 +1727,30 @@ button {
     padding: 6px;
     border-radius: 14px;
     box-sizing: border-box;
+  }
+
+  .vsl-audio-overlay {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .vsl-audio-play-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .vsl-audio-play-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .vsl-audio-copy {
+    max-width: 280px;
+    font-size: 0.82rem;
+  }
+
+  .vsl-audio-copy strong {
+    font-size: 0.9rem;
   }
 
   .video-responsive-box {
