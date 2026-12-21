@@ -574,15 +574,6 @@ button {
   color: #10b981;
 }
 
-/* VSL engagement gate: CTA e restante do site só após assistir 3:35 */
-body.vsl-locked .header-cta-btn,
-body.vsl-locked .hero-cta-area,
-body.vsl-locked main > section:not(#hero),
-body.vsl-locked footer {
-  display: none !important;
-}
-
-
 /* --- 6. SEÇÃO 2: RESULTADOS REAIS (LOGO ABAIXO DA VSL — VÍDEOS PROTAGONISTAS) --- */
 .section-videos-alunos {
   background: #0f0f13;

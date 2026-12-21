@@ -5,7 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initCurrentYear();
-  initVSLGate();
   initVSLPlayer();
   initFAQAccordion();
   initStatsCounter();
@@ -22,35 +21,6 @@ function initCurrentYear() {
 
 /* 2. VSL Overlay & Play Trigger */
 let vslPlayRequested = false;
-const VSL_UNLOCK_SECONDS = 3 * 60 + 35; // 3:35
-const VSL_UNLOCK_STORAGE_KEY = 'vslUnlocked';
-
-function unlockVSL() {
-  if (!document.body.classList.contains('vsl-locked')) return;
-  document.body.classList.remove('vsl-locked');
-  try {
-    sessionStorage.setItem(VSL_UNLOCK_STORAGE_KEY, '1');
-  } catch (err) {}
-}
-
-function initVSLGate() {
-  try {
-    if (sessionStorage.getItem(VSL_UNLOCK_STORAGE_KEY) === '1') {
-      document.body.classList.remove('vsl-locked');
-      return;
-    }
-  } catch (err) {}
-
-  const video = document.getElementById('vslVideo');
-  if (!video) return;
-
-  video.addEventListener('timeupdate', () => {
-    if (video.currentTime >= VSL_UNLOCK_SECONDS) unlockVSL();
-  });
-
-  // Se o vídeo for mais curto que 3:35, libera ao terminar
-  video.addEventListener('ended', () => unlockVSL());
-}
 
 function hideVSLOverlay() {
   const overlay = document.getElementById('vslOverlay');
@@ -101,8 +71,6 @@ function initVSLPlayer() {
     if (vslPlayRequested) {
       exitVSLFullscreen(vslVideo);
       showVSLError();
-      // Fallback: não deixa a página inteira travada se o vídeo falhar
-      unlockVSL();
     }
   });
 
@@ -223,7 +191,6 @@ function playVSL() {
 
         if (err.name === 'NotSupportedError' || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
           showVSLError();
-          unlockVSL();
         }
       });
     }
