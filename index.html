@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caminho dos Agudos | Destrave Notas Agudas sem Sofrer — Lucas Tavares</title>
+  <title>Aprenda a cantar agudos sem forçar a voz.</title>
   
   <!-- SEO & Metatags -->
   <meta name="description" content="Aprenda em 15 aulas práticas com o professor Lucas Tavares a alcançar agudos potentes e seguros, sem forçar e sem gritar. Por apenas R$ 69.">
@@ -13,13 +13,13 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://caminhodosagudos.com.br/">
-  <meta property="og:title" content="Caminho dos Agudos — Lucas Tavares | Domine os Agudos">
+  <meta property="og:title" content="Aprenda a cantar agudos sem forçar a voz.">
   <meta property="og:description" content="Método prático de 15 aulas para destravar agudos sem gritar. Veja os vídeos dos alunos e comece hoje por R$ 69.">
   <meta property="og:image" content="assets/images/og-caminho-dos-agudos.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Caminho dos Agudos — Lucas Tavares">
+  <meta name="twitter:title" content="Aprenda a cantar agudos sem forçar a voz.">
   <meta name="twitter:description" content="Alcance as notas agudas que hoje parecem impossíveis com técnica simples e sem dor.">
 
   <!-- Favicon -->
@@ -77,6 +77,8 @@
   src="https://www.facebook.com/tr?id=1873338027026857&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
+
+  <script src="script.js"></script>
 </head>
 <body>
 
@@ -87,7 +89,7 @@
         <span class="logo-accent">CAMINHO</span> DOS AGUDOS
         <span class="logo-sub">Por Lucas Tavares</span>
       </a>
-      <a href="#oferta" class="header-cta-btn">Garantir por R$ 69</a>
+      <a href="#oferta" class="header-cta-btn">Começar agora</a>
     </div>
   </header>
 
@@ -98,19 +100,19 @@
         
         <div class="hero-header-text">
           <h1 class="hero-headline">
-            Descubra por que sua voz trava nos agudos — e como corrigir isso <span class="highlight-wine">sem forçar.</span>
+            Cante os agudos que hoje te fazem recuar <span class="highlight-wine">sem forçar a voz.</span>
           </h1>
 
           <p class="hero-subheadline">
-            Assista ao vídeo de 4 minutos antes de tomar qualquer decisão.
+            O método do professor Lucas Tavares já ajudou mais de 3.000 alunos a cantar com mais potência, segurança e sem machucar a garganta.
           </p>
         </div>
 
-        <!-- VSL CENTRAL (PROTAGONISTA DA VENDA) -->
+        <!-- VSL OPCIONAL -->
         <div class="vsl-wrapper">
           <div class="vsl-container">
             <div class="vsl-tag">
-              <span class="live-dot"></span> ASSISTA AO VÍDEO EXCLUSIVO (4 MINUTOS)
+              <span class="live-dot"></span> ASSISTA À APRESENTAÇÃO — 4 MINUTOS
             </div>
 
             <div class="video-responsive-box" id="vsl-player-box">
@@ -128,11 +130,11 @@
               
               <video 
                 id="vslVideo" 
-                controls 
                 playsinline 
+                webkit-playsinline
                 autoplay
                 muted
-                preload="metadata"
+                preload="auto"
                 poster="assets/images/lucas-tavares.jpg"
                 controlsList="nodownload">
                 <source src="assets/videos/vsl-lucas.mp4" type="video/mp4">
@@ -140,17 +142,14 @@
                 Seu navegador não suporta a reprodução deste vídeo.
               </video>
 
-              <button type="button" class="vsl-audio-overlay" id="vslAudioNote" onclick="enableVSLAudio()" hidden>
-                <span class="vsl-audio-play-btn" aria-hidden="true">
+              <button type="button" class="vsl-audio-overlay" id="vslAudioNote" onclick="enableVSLAudio()" aria-label="Ativar áudio do vídeo">
+                <span class="vsl-audio-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <line x1="23" y1="9" x2="17" y2="15"></line>
-                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                   </svg>
-                </span>
-                <span class="vsl-audio-copy">
-                  <strong>O vídeo está sem som.</strong>
-                  Clique para assistir do início com áudio.
+                  <span>Clique no vídeo para assistir com áudio.</span>
                 </span>
               </button>
 
@@ -162,15 +161,16 @@
               </div>
             </div>
 
-            <!-- CTA Logo Abaixo da VSL -->
+            <!-- CTA ABAIXO DA VSL -->
             <div class="hero-cta-area">
               <a href="#oferta" class="cta-button cta-btn-hero">
-                <span>QUERO APRENDER AGORA</span>
+                <span>QUERO COMEÇAR AGORA</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
-              <div class="hero-security-note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Compra 100% segura. Acesso imediato no seu e-mail.</span>
+              <div class="hero-trust-row">
+                <span>Acesso imediato</span>
+                <span>Pagamento seguro</span>
+                <span>Garantia de satisfação</span>
               </div>
             </div>
 
@@ -180,15 +180,199 @@
       </div>
     </section>
 
-    <!-- 2. RESULTADOS REAIS (SEGUNDA SEÇÃO — OS VÍDEOS SÃO OS PROTAGONISTAS) -->
-    <section class="section section-videos-alunos theme-light" id="resultados-reais">
+    <!-- 2. O QUE VOCÊ VAI APRENDER (TRANSIÇÃO APÓS A VSL) -->
+    <section class="section section-learn theme-light" id="aprender">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="sub-label">DENTRO DO CURSO</div>
+          <h2 class="section-title">O que você vai aprender</h2>
+          <p class="section-subtitle">Os pontos que fazem a diferença na hora de cantar — explicados de forma simples e prática.</p>
+        </div>
+
+        <div class="learn-check-grid">
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Alcançar notas mais altas</span>
+          </div>
+
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Diminuir a tensão na garganta</span>
+          </div>
+
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Ganhar potência vocal</span>
+          </div>
+
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Parar de gritar para cantar</span>
+          </div>
+
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Exercícios práticos</span>
+          </div>
+
+          <div class="learn-check-item">
+            <span class="learn-check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Método passo a passo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMAS (IDENTIFICAÇÃO) -->
+    <section class="section section-dor" id="dores">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="sub-label">ISSO PARECE FAMILIAR?</div>
+          <h2 class="section-title">Você já deixou de cantar uma música por causa dos agudos?</h2>
+          <p class="section-subtitle">Se você se reconhece em alguma dessas situações, saiba que o problema não é falta de dom.</p>
+        </div>
+
+        <div class="dor-cards-grid compact-grid">
+          <div class="dor-card compact-card">
+            <div class="dor-bullet">✕</div>
+            <h3>Sua voz quebra no refrão?</h3>
+            <p>Você chega na parte que mais gosta e a voz falha ou racha.</p>
+          </div>
+
+          <div class="dor-card compact-card">
+            <div class="dor-bullet">✕</div>
+            <h3>Precisa gritar para subir?</h3>
+            <p>Força a garganta e termina o dia rouco.</p>
+          </div>
+
+          <div class="dor-card compact-card">
+            <div class="dor-bullet">✕</div>
+            <h3>Evita certas músicas?</h3>
+            <p>Abaixa o tom ou fica calado para não passar vergonha.</p>
+          </div>
+
+          <div class="dor-card compact-card">
+            <div class="dor-bullet">✕</div>
+            <h3>Fica sem ar no meio da frase?</h3>
+            <p>O fôlego acaba antes de sustentar a nota.</p>
+          </div>
+
+          <div class="dor-card compact-card">
+            <div class="dor-bullet">✕</div>
+            <h3>A garganta trava?</h3>
+            <p>O som simplesmente não sai, como se a voz batesse num bloqueio.</p>
+          </div>
+        </div>
+
+        <div class="dor-conclusion-box compact-conclusion">
+          <p>
+            É falta do <strong>ajuste certo</strong> — e é isso que você vai aprender em 15 aulas práticas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFÍCIOS (O QUE MUDA NA SUA VIDA) -->
+    <section class="section section-conquistas theme-light" id="beneficios">
+      <div class="container text-center">
+        <div class="section-title-wrap">
+          <div class="sub-label">O QUE MUDA NA SUA VIDA</div>
+          <h2 class="section-title">Mais do que agudos: uma nova relação com a sua voz.</h2>
+          <p class="section-subtitle">Não é só sobre cantar mais alto. É sobre cantar sem medo.</p>
+        </div>
+
+        <div class="conquistas-simple-grid">
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>Você para de fugir das músicas difíceis</h3>
+              <p>Canta o refrão que antes ficava fora do seu tom.</p>
+            </div>
+          </div>
+
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>A garganta deixa de ser o limite</h3>
+              <p>Sua voz sobe com menos tensão e mais segurança.</p>
+            </div>
+          </div>
+
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>Sua voz ganha potência sem esforço</h3>
+              <p>Notas altas firmes, sem precisar gritar.</p>
+            </div>
+          </div>
+
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>Você canta com mais confiança</h3>
+              <p>Sem medo de quebrar ou desafinar na frente dos outros.</p>
+            </div>
+          </div>
+
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>Você percebe a evolução no treino</h3>
+              <p>Com 15 minutos por dia, a diferença aparece já nas primeiras aulas.</p>
+            </div>
+          </div>
+
+          <div class="conquista-pill-card">
+            <span class="conquista-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </span>
+            <div class="conquista-content">
+              <h3>Você leva essa técnica para qualquer música</h3>
+              <p>Entende como a sua voz funciona e aplica em qualquer música, em qualquer lugar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <a href="#oferta" class="cta-button">
+            <span>QUERO COMEÇAR AGORA</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESULTADOS REAIS (DEPOIMENTOS EM VÍDEO) -->
+    <section class="section section-videos-alunos" id="resultados-reais">
       <div class="container">
         
         <div class="section-title-wrap text-center">
-          <div class="sub-label">PROVA REAL NA PRÁTICA</div>
-          <h2 class="section-title">Veja o método funcionando na prática.</h2>
+          <div class="sub-label">MAIS DE 3.000 ALUNOS TREINADOS</div>
+          <h2 class="section-title">É isso que acontece quando a voz encontra o ajuste certo.</h2>
           <p class="section-subtitle">
-            Sem teoria vazia. Veja a mudança imediata na voz dos alunos com apenas um ajuste:
+            Alunos reais, antes e depois. Clique e assista:
           </p>
         </div>
 
@@ -360,74 +544,17 @@
       </div>
     </section>
 
-    <!-- 3. DORES (REDUZIDO E ULTRA OBJETIVO) -->
-    <section class="section section-dor" id="dores">
-      <div class="container">
-        
-        <div class="section-title-wrap text-center">
-          <div class="sub-label">IDENTIFICAÇÃO</div>
-          <h2 class="section-title">
-            Cantar notas agudas virou um momento de tensão?
-          </h2>
-          <p class="section-subtitle">
-            Se você enfrenta algum destes problemas, você não está sozinho:
-          </p>
-        </div>
-
-        <div class="dor-cards-grid compact-grid">
-          
-          <div class="dor-card compact-card">
-            <div class="dor-bullet">✕</div>
-            <h3>Minha voz quebra</h3>
-            <p>A voz falha ou racha bem no refrão.</p>
-          </div>
-
-          <div class="dor-card compact-card">
-            <div class="dor-bullet">✕</div>
-            <h3>Fico sem ar</h3>
-            <p>O fôlego acaba antes de sustentar a nota.</p>
-          </div>
-
-          <div class="dor-card compact-card">
-            <div class="dor-bullet">✕</div>
-            <h3>Preciso gritar</h3>
-            <p>Usa força bruta e termina o dia rouco.</p>
-          </div>
-
-          <div class="dor-card compact-card">
-            <div class="dor-bullet">✕</div>
-            <h3>Não alcanço determinadas notas</h3>
-            <p>A garganta trava e o som simplesmente não sai.</p>
-          </div>
-
-          <div class="dor-card compact-card">
-            <div class="dor-bullet">✕</div>
-            <h3>Evito músicas difíceis</h3>
-            <p>Abaixa o tom das músicas por insegurança.</p>
-          </div>
-
-        </div>
-
-        <div class="dor-conclusion-box compact-conclusion">
-          <p>
-            Isso <strong>não é falta de dom</strong>. É apenas falta do ajuste mecânico correto que você vai aprender agora.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 4. AUTORIDADE (ULTRA SINTÉTICA — APENAS OS FATOS) -->
+    <!-- 6. PROFESSOR (AUTORIDADE) -->
     <section class="section section-autoridade theme-light" id="autoridade">
       <div class="container">
         
         <div class="autoridade-minimal-card">
           <div class="autoridade-mini-photo">
-            <img src="assets/images/lucas-tavares.jpg" alt="Professor Lucas Tavares">
+            <img src="assets/images/lucas-tavares.jpg" alt="Professor Lucas Tavares" loading="lazy" decoding="async">
           </div>
 
           <div class="autoridade-mini-content">
-            <div class="sub-label">SEU MENTOR</div>
+            <div class="sub-label">QUEM VAI TE ENSINAR</div>
             <h2>Lucas Tavares</h2>
             <ul class="autoridade-bullets">
               <li>
@@ -443,21 +570,22 @@
                 <span>Especialista em técnica e ajustes vocais rápidos</span>
               </li>
             </ul>
+            <p class="autoridade-note">Ensina iniciantes, quem canta na igreja, quem toca em banda e quem já canta e quer evoluir.</p>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- 5. COMO FUNCIONA O CAMINHO DOS AGUDOS (UNIFICADO, PRÁTICO E DIRETO) -->
+    <!-- 7. COMO FUNCIONA O CAMINHO DOS AGUDOS (MÉTODO) -->
     <section class="section section-metodo-unificado" id="como-funciona">
       <div class="container text-center">
         
         <div class="section-title-wrap">
-          <div class="sub-label">MÉTODO DIRETO</div>
+          <div class="sub-label">COMO FUNCIONA</div>
           <h2 class="section-title">Como funciona o Caminho dos Agudos</h2>
           <p class="section-subtitle">
-            Um treinamento prático e sem enrolação para você desenvolver seus agudos sem sofrimento:
+            15 aulas práticas, exercícios guiados e acesso imediato. Sem enrolação:
           </p>
         </div>
 
@@ -547,144 +675,37 @@
       </div>
     </section>
 
-    <!-- 6. O QUE VOCÊ CONQUISTA (BENEFÍCIOS SIMPLIFICADOS) -->
-    <section class="section section-conquistas theme-light" id="beneficios">
-      <div class="container text-center">
-        
-        <div class="section-title-wrap">
-          <div class="sub-label">TRANSFORMAÇÃO VOCAL</div>
-          <h2 class="section-title">O que você conquista</h2>
-          <p class="section-subtitle">Benefícios diretos que você sente desde os primeiros treinos:</p>
-        </div>
-
-        <div class="conquistas-simple-grid">
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Alcance notas mais altas</span>
-          </div>
-
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Evite quebras na voz</span>
-          </div>
-
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Mais potência</span>
-          </div>
-
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Melhor respiração</span>
-          </div>
-
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Mais confiança</span>
-          </div>
-
-          <div class="conquista-pill-card">
-            <span class="c-check">✓</span>
-            <span class="c-text">Menos esforço</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 7. PARA QUEM É ESTE CURSO (IDENTIFICAÇÃO RÁPIDA) -->
-    <section class="section section-para-quem" id="para-quem">
-      <div class="container text-center">
-        
-        <div class="section-title-wrap">
-          <div class="sub-label">IDENTIFICAÇÃO RÁPIDA</div>
-          <h2 class="section-title">Para quem é este curso?</h2>
-          <p class="section-subtitle">Ideal para quem:</p>
-        </div>
-
-        <div class="target-cards-grid">
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Não consegue alcançar notas agudas.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Tem a voz quebrando.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Força a garganta.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Fica sem ar.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Canta na igreja.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Faz parte de banda.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Está começando.</p>
-          </div>
-
-          <div class="target-card">
-            <span class="target-check">✓</span>
-            <p>Já canta e quer evoluir.</p>
-          </div>
-        </div>
-
-        <div class="mt-5">
-          <a href="#oferta" class="cta-button">
-            <span>QUERO COMEÇAR MINHA EVOLUÇÃO</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 10. OFERTA IRRESISTÍVEL (CORAÇÃO DA CONVERSÃO — R$ 69 / PIZZA) -->
+    <!-- 8. OFERTA -->
     <section class="section section-oferta theme-light" id="oferta">
       <div class="container">
         
         <div class="oferta-card-grand">
           <div class="oferta-top-badge">
-            <svg class="flame-icon-svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 23c-4.97 0-9-4.03-9-9 0-4.63 3.65-8.54 7.5-11.85.34-.29.86-.06.88.38.16 2.5 1.5 4.5 3.5 5.5.38.19.82-.12.82-.55 0-1.63.5-3.2 1.5-4.48.24-.31.75-.15.77.25C18.25 8.5 21 12 21 14c0 4.97-4.03 9-9 9zm0-4c2.21 0 4-1.79 4-4 0-1.7-1.12-3.23-2.67-3.8-.35-.13-.73.12-.73.49 0 1.25-.75 2.31-1.85 2.76-.38.16-.65.55-.65.95 0 1.99 1.61 3.6 1.9 3.6z"/>
+            <svg class="flame-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>OFERTA ESPECIAL DE LANÇAMENTO</span>
+            <span>CURSO COMPLETO • 15 AULAS PRÁTICAS</span>
           </div>
 
-          <h2 class="oferta-title">Menos que o valor de uma pizza.</h2>
+          <h2 class="oferta-title">Uma técnica para o resto da sua vida.</h2>
           <p class="oferta-subtitle">
-            Economize uma pizza no final de semana e destrave seus agudos de forma definitiva.
+            Um único investimento para aprender a cantar sem forçar — e usar isso sempre que cantar.
           </p>
 
           <div class="price-box-container">
             <div class="price-comparison-anchor">
-              De <span class="old-price">R$ 197,00</span> por apenas:
+              De <span class="old-price">R$ 197,00</span>
             </div>
 
             <div class="installment-highlight">
-              <span class="times">ou apenas</span>
+              <span class="times">Hoje por apenas</span>
               <span class="currency">R$</span>
               <span class="amount">69</span>
               <span class="cents">,00</span>
             </div>
 
             <div class="cash-price-note">
-              à vista no <strong>PIX</strong> ou Cartão (ou em até 12x de R$ 7,14)
+              à vista no <strong>PIX</strong> ou Cartão • ou em até 12x de R$ 7,14
             </div>
 
             <!-- Box elegante de resumo da entrega -->
@@ -727,6 +748,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 <span>Compra Protegida</span>
               </div>
+              <div class="trust-seal-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Suporte no grupo exclusivo</span>
+              </div>
             </div>
 
           </div>
@@ -735,7 +760,7 @@
       </div>
     </section>
 
-    <!-- 11. GARANTIA (CURTA COM SELO) -->
+    <!-- 9. GARANTIA (CURTA COM SELO) -->
     <section class="section section-garantia" id="garantia">
       <div class="container">
         
@@ -755,38 +780,77 @@
             <div class="sub-label">RISCO ZERO</div>
             <h2 class="section-title">Sua compra 100% protegida.</h2>
             <p>
-              Experimente o treinamento com tranquilidade. Se dentro do prazo de garantia você achar que o curso não é para você, basta solicitar o reembolso na plataforma de pagamento para receber 100% do seu dinheiro de volta. Sem perguntas e sem complicações.
+              O risco é zero. Se o curso não fizer sentido para você, solicite o reembolso na plataforma de pagamento dentro do prazo de garantia e receba 100% do valor de volta.
             </p>
+            <ul class="garantia-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Reembolso de 100% do valor</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Pedido direto na plataforma de pagamento</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Sem perguntas ou burocracia</span>
+              </li>
+            </ul>
+            <a href="#oferta" class="cta-button garantia-cta">
+              <span>QUERO COMEÇAR SEM RISCO</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- 12. FAQ (MÁXIMO 6 PERGUNTAS DIRETAS) -->
+    <!-- 10. FAQ (MÁXIMO 6 PERGUNTAS DIRETAS) -->
     <section class="section section-faq theme-light" id="faq">
       <div class="container">
         
         <div class="section-title-wrap text-center">
           <div class="sub-label">TIRE SUAS DÚVIDAS</div>
           <h2 class="section-title">Perguntas Frequentes</h2>
+          <p class="section-subtitle">Tudo o que você precisa saber antes de começar.</p>
         </div>
 
         <div class="faq-accordion-list">
           
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Serve para quem nunca cantou agudos na vida?</span>
+              <span>Serve para iniciantes?</span>
               <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
-              <p>Sim! O curso foi feito exatamente para quem trava nos agudos. Você aprenderá o ajuste físico correto desde a primeira aula para emitir as notas sem forçar.</p>
+              <p>Sim. O curso foi feito para quem trava nos agudos, mesmo que nunca tenha cantado notas altas. Você aprende o ajuste físico desde a primeira aula.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Preciso entender de teoria musical?</span>
+              <span>Quanto tempo tenho acesso?</span>
+              <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>O acesso é liberado na sua área de membros logo após o pagamento. São 15 aulas práticas para você assistir no seu ritmo. O prazo de acesso é informado na página de pagamento.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Funciona para qualquer idade?</span>
+              <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Sim. Os exercícios são práticos e auditivos, e você treina no seu ritmo, independentemente da sua idade.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Preciso ter experiência ou entender de teoria musical?</span>
               <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
@@ -796,65 +860,50 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Quanto tempo dura o treinamento?</span>
+              <span>Como recebo o curso?</span>
               <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
-              <p>São 15 aulas práticas e diretas (5 a 10 minutos cada). Com apenas 15 minutos de prática diária você já percebe a evolução logo nas primeiras aulas.</p>
+              <p>Após a confirmação do pagamento, você recebe um e-mail com o link e os dados de acesso à área de membros. Funciona no celular, tablet e computador, e o suporte é pelo grupo exclusivo no WhatsApp.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Posso assistir pelo celular?</span>
+              <span>Como funciona a garantia?</span>
               <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
-              <p>Sim. A plataforma funciona perfeitamente em celulares (Android e iPhone), tablets, computadores e Smart TVs.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Como recebo o acesso ao curso?</span>
-              <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <p>Imediatamente após a confirmação do pagamento, você recebe um e-mail com seus dados de login e link de acesso à área de membros.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Terei suporte para tirar dúvidas?</span>
-              <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <p>Sim! Você terá acesso ao grupo exclusivo no WhatsApp para receber dicas práticas de treinamento vocal e suporte da nossa equipe.</p>
+              <p>Se o curso não fizer sentido para você, solicite o reembolso na plataforma de pagamento dentro do prazo de garantia e receba 100% do valor de volta. Sem perguntas.</p>
             </div>
           </div>
 
         </div>
 
+        <div class="faq-reassurance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <p><strong>Você não precisa decidir no escuro.</strong> A compra é protegida, o acesso é imediato e você tem garantia de satisfação.</p>
+        </div>
+
       </div>
     </section>
 
-    <!-- 13. CTA FINAL (EMOCIONAL E RÁPIDO) -->
+    <!-- 11. CTA FINAL -->
     <section class="section section-cta-final" id="fechamento">
       <div class="container text-center">
         
         <div class="cta-final-box compact-final-box">
-          <div class="sub-label">A DECISÃO É SUA</div>
+          <div class="sub-label">SEU PRÓXIMO PASSO</div>
           <h2 class="cta-final-headline">
-            Você pode continuar tentando sozinho...
+            Você não precisa continuar tentando sozinho.
           </h2>
           <p class="cta-final-lead">
-            ...ou aprender o método prático que já ajudou mais de 3.000 pessoas por menos de uma pizza.
+            Se você chegou até aqui, já entendeu que o problema não é falta de dom. O próximo passo é aprender o ajuste certo — e isso pode começar hoje.
           </p>
 
           <div class="cta-final-btn-wrap">
             <a href="#oferta" class="cta-button cta-btn-final">
-              <span>QUERO ACESSAR O MÉTODO AGORA</span>
+              <span>QUERO COMEÇAR AGORA</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
           </div>
@@ -880,9 +929,9 @@
       <div class="footer-links">
         <a href="#hero">Início</a>
         <a href="#resultados-reais">Resultados</a>
-        <a href="#dores">Dores</a>
+        <a href="#dores">Dificuldades</a>
         <a href="#como-funciona">Como Funciona</a>
-        <a href="#oferta">Garantir Vaga</a>
+        <a href="#oferta">Começar agora</a>
       </div>
 
       <div class="footer-legal">
@@ -915,6 +964,5 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
 </body>
 </html>

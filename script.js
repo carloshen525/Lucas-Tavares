@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFAQAccordion();
   initStatsCounter();
   initSmoothScroll();
+  initCheckoutTracking();
 });
 
 /* 1. Dynamic Footer Year */
@@ -39,6 +40,9 @@ function hideVSLOverlay() {
 function showVSLError() {
   const overlay = document.getElementById('vslOverlay');
   const errorState = document.getElementById('vslErrorState');
+  const audioNote = document.getElementById('vslAudioNote');
+
+  if (audioNote) audioNote.hidden = true;
 
   if (overlay) {
     overlay.style.opacity = '0';
@@ -56,14 +60,8 @@ function initVSLPlayer() {
 
   if (!vslVideo) return;
 
-  const syncAudioNote = () => {
-    if (audioNote) audioNote.hidden = !vslVideo.muted;
-  };
-
   vslVideo.addEventListener('playing', hideVSLOverlay);
-  vslVideo.addEventListener('volumechange', syncAudioNote);
   vslVideo.addEventListener('ended', () => {
-    // Ao terminar, sai do fullscreen e mostra novamente a landing page
     exitVSLFullscreen(vslVideo);
   });
   vslVideo.addEventListener('error', () => {
@@ -74,46 +72,19 @@ function initVSLPlayer() {
     }
   });
 
-  // Autoplay sempre começa mudo (exigência dos navegadores).
-  // O overlay de áudio permite habilitar o som com um clique.
+  // O vídeo inicia sempre mudo (autoplay permitido pelos navegadores).
+  // O aviso sobre o vídeo permanece visível até o primeiro clique.
   vslVideo.muted = true;
-  syncAudioNote();
+  if (audioNote) audioNote.hidden = false;
 
   try {
     const autoplay = vslVideo.play();
     if (autoplay && typeof autoplay.catch === 'function') {
       autoplay.catch(() => {
-        // Autoplay bloqueado: mantém o overlay para o play manual
-        syncAudioNote();
+        // Autoplay bloqueado: o aviso permanece para o primeiro clique
       });
     }
   } catch (err) {}
-}
-
-function isMobileVSLViewport() {
-  return window.matchMedia('(pointer: coarse)').matches &&
-         window.matchMedia('(max-width: 1024px)').matches;
-}
-
-function enterVSLFullscreen(video) {
-  if (!isMobileVSLViewport()) return;
-
-  // iOS Safari: fullscreen nativo do vídeo
-  if (typeof video.webkitEnterFullscreen === 'function') {
-    try {
-      video.webkitEnterFullscreen();
-      return;
-    } catch (err) {}
-  }
-
-  // Android/Chrome: tela cheia no próprio vídeo, mantendo os controles
-  const requestFullscreen = video.requestFullscreen || video.webkitRequestFullscreen;
-  if (requestFullscreen) {
-    try {
-      const result = requestFullscreen.call(video);
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-    } catch (err) {}
-  }
 }
 
 function exitVSLFullscreen(video) {
@@ -135,16 +106,17 @@ function enableVSLAudio() {
   const video = document.getElementById('vslVideo');
   const audioNote = document.getElementById('vslAudioNote');
 
-  if (video) {
-    // Ao habilitar o áudio, o vídeo volta do início
-    try {
-      video.currentTime = 0;
-    } catch (err) {}
-  }
+  if (audioNote) audioNote.hidden = true;
+
+  if (!video) return;
+
+  // Primeiro clique: volta ao início com áudio
+  try {
+    video.pause();
+    video.currentTime = 0;
+  } catch (err) {}
 
   playVSL();
-
-  if (audioNote) audioNote.hidden = true;
 }
 
 function playVSL() {
@@ -153,22 +125,22 @@ function playVSL() {
   const video = document.getElementById('vslVideo');
   const iframe = document.getElementById('vslIframe');
   const errorState = document.getElementById('vslErrorState');
+  const audioNote = document.getElementById('vslAudioNote');
 
   if (errorState) errorState.hidden = true;
+  if (audioNote) audioNote.hidden = true;
 
   // Play HTML5 Video
   if (video) {
-    // Clique é um gesto do usuário: libera o áudio junto com o play
-    video.muted = false;
-    video.volume = 1;
-
     // Retry loading when a previous attempt failed (e.g. network restored)
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+    if (video.error) {
       video.load();
     }
 
-    // No celular, abre em tela cheia já no clique (gesto do usuário)
-    enterVSLFullscreen(video);
+    // Clique é um gesto do usuário: libera o áudio junto com o play
+    video.controls = true;
+    video.muted = false;
+    video.volume = 1;
 
     const playPromise = video.play();
 
@@ -176,9 +148,16 @@ function playVSL() {
       playPromise.catch(err => {
         console.log('Não foi possível reproduzir a VSL:', err);
 
+        if (err.name === 'AbortError') {
+          const retry = video.play();
+          if (retry && typeof retry.catch === 'function') {
+            retry.catch(() => {});
+          }
+          return;
+        }
+
         // Fallback raro: navegador exige iniciar mudo. Reaproveita o aviso de áudio
         if (err.name === 'NotAllowedError') {
-          exitVSLFullscreen(video);
           video.muted = true;
           const note = document.getElementById('vslAudioNote');
           if (note) note.hidden = false;
@@ -323,6 +302,32 @@ function initSmoothScroll() {
         });
       }
     });
+  });
+}
+
+/* 6.1 Checkout Click Tracking (Meta Pixel) */
+function getCheckoutValue() {
+  const amountEl = document.querySelector('.installment-highlight .amount');
+  const centsEl = document.querySelector('.installment-highlight .cents');
+  if (!amountEl) return null;
+
+  const amount = amountEl.textContent.replace(/\D/g, '');
+  const cents = centsEl ? centsEl.textContent.replace(/\D/g, '') : '00';
+  const value = Number(`${amount}.${cents || '00'}`);
+  return Number.isFinite(value) ? value : null;
+}
+
+function initCheckoutTracking() {
+  const checkoutLink = document.getElementById('mainCheckoutButton');
+  if (!checkoutLink) return;
+
+  const value = getCheckoutValue();
+  const payload = value !== null ? { value, currency: 'BRL' } : { currency: 'BRL' };
+
+  checkoutLink.addEventListener('click', () => {
+    if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', payload);
+    }
   });
 }
 
